@@ -39,6 +39,8 @@ folder_colors={
 "res://systems/hire/scenes/": "orange",
 "res://systems/hire/scripts/": "blue",
 "res://systems/main/scenes/": "orange",
+"res://systems/battle/assets/": "red",
+"res://systems/battle/scripts/": "blue",
 "res://systems/main/scripts/": "blue",
 "res://systems/map/assets/": "red",
 "res://systems/map/scenes/": "orange",

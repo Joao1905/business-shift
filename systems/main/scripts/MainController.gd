@@ -2,12 +2,13 @@ class_name MainController
 extends Node
 
 var player: Player
-enum SCREENS {MAP, TITLE, HIRE, EVENT}
+enum SCREENS {MAP, TITLE, HIRE, EVENT, BATTLE}
 @onready var screen_to_node: Dictionary[SCREENS, Node] = {
 	SCREENS.MAP: $Map,
 	SCREENS.TITLE: $TitleScreen,
 	SCREENS.HIRE: $HireScreen,
 	SCREENS.EVENT: $EventScreen,
+	SCREENS.BATTLE: $Battle,
 }
 
 var visible_screen: Node = null
