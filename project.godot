@@ -48,6 +48,8 @@ folder_colors={
 "res://systems/status/employee/": "blue",
 "res://systems/status/event/": "blue",
 "res://systems/status/statuses/": "blue",
+"res://systems/title/assets/": "red",
+"res://systems/title/scripts/": "blue",
 "res://systems/ui/assets/": "red",
 "res://systems/ui/scenes/": "orange",
 "res://systems/ui/scripts/": "blue"

@@ -2,6 +2,7 @@
 
 importer="font_data_dynamic"
 type="FontFile"
+<<<<<<<< HEAD:common/assets/fonts/PixelifySans-Medium.ttf.import
 uid="uid://cd411qua0m3mj"
 path="res://.godot/imported/PixelifySans-Medium.ttf-d782329cfbe15523c8eea4769ce0bc2a.fontdata"
 
@@ -9,6 +10,15 @@ path="res://.godot/imported/PixelifySans-Medium.ttf-d782329cfbe15523c8eea4769ce0
 
 source_file="res://common/assets/fonts/PixelifySans-Medium.ttf"
 dest_files=["res://.godot/imported/PixelifySans-Medium.ttf-d782329cfbe15523c8eea4769ce0bc2a.fontdata"]
+========
+uid="uid://u3qkggelnyq8"
+path="res://.godot/imported/PixelifySans-Medium.ttf-482b7493f47f99bc08b6998d1726118e.fontdata"
+
+[deps]
+
+source_file="res://systems/title/assets/fonts/PixelifySans-Medium.ttf"
+dest_files=["res://.godot/imported/PixelifySans-Medium.ttf-482b7493f47f99bc08b6998d1726118e.fontdata"]
+>>>>>>>> 048f9a1 (Makes menu recursive):systems/title/assets/fonts/PixelifySans-Medium.ttf.import
 
 [params]
 
