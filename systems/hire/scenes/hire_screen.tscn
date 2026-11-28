@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dak3q5omt8p7x"]
 
 [ext_resource type="Script" uid="uid://bh1etpuyqsvji" path="res://systems/hire/scripts/HireController.gd" id="1_k3sku"]
-[ext_resource type="FontFile" uid="uid://cd411qua0m3mj" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="1_n5obp"]
+[ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="1_n5obp"]
 [ext_resource type="PackedScene" uid="uid://de8ecija166sc" path="res://systems/hire/scenes/card.tscn" id="3_44dvx"]
 [ext_resource type="Script" uid="uid://c2dlaet0emxrp" path="res://systems/hire/scripts/Balance.gd" id="5_k3sku"]
 [ext_resource type="Script" uid="uid://jc32mnwfbn14" path="res://systems/hire/scripts/SkipButton.gd" id="6_rk3se"]

@@ -2,6 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://dykjuhwt7w5ir" path="res://systems/title/assets/themes/ui_theme.tres" id="1_4wgja"]
 [ext_resource type="Script" uid="uid://b8773qy6n2gd4" path="res://systems/title/scripts/FactoryDialog.gd" id="1_dlgd3"]
+[ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="3_562xu"]
+[ext_resource type="FontFile" uid="uid://bylmhi1b4mo0u" path="res://common/assets/fonts/PixelifySans-Regular.ttf" id="4_7qt4d"]
 
 [node name="FactoryDialog" type="PanelContainer" unique_id=2056295604]
 offset_right = 169.0
@@ -15,11 +17,13 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=355433322]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_562xu")
 text = "Factory Name"
 
 [node name="FactoryNameField" type="LineEdit" parent="VBoxContainer" unique_id=504605693]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_7qt4d")
 placeholder_text = "Factory..."
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=108317527]
@@ -28,9 +32,11 @@ layout_mode = 2
 [node name="StartButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1712982299]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_562xu")
 text = "Start!"
 
 [node name="CloseButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=610025127]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_562xu")
 text = "Close"

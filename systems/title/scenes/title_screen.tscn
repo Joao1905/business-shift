@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b02y3yd5kkv64" path="res://systems/title/scripts/TitleScreen.gd" id="1_47r50"]
 [ext_resource type="Theme" uid="uid://dykjuhwt7w5ir" path="res://systems/title/assets/themes/ui_theme.tres" id="1_rdefx"]
 [ext_resource type="PackedScene" uid="uid://bqw25cyxwiyag" path="res://systems/title/scenes/factory_dialog.tscn" id="1_uf4yk"]
+[ext_resource type="FontFile" uid="uid://bc80m6qnxbx5d" path="res://common/assets/fonts/PixelifySans-Bold.ttf" id="3_6273h"]
+[ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="4_x5vv7"]
 
 [node name="TitleScreen" type="Control" unique_id=1384893326]
 layout_mode = 3
@@ -28,11 +30,13 @@ layout_mode = 2
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1981304070]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
+theme_override_fonts/font = ExtResource("3_6273h")
 text = "Business Shift"
 
 [node name="NewGameButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=308461576]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_x5vv7")
 text = "New Game"
 
 [node name="FactoryDialog" parent="CenterContainer" unique_id=1533846051 instance=ExtResource("1_uf4yk")]

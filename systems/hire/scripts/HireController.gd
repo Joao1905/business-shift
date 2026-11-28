@@ -1,6 +1,6 @@
 extends Control
 
-@onready var main: Node2D = $".."
+@onready var main: Control = $".."
 @onready var balance: Label = $MarginContainer/Balance
 
 var cards: Array[Panel] = []
@@ -40,6 +40,7 @@ func on_card_click(employee_def: EmployeeDefinition):
 		
 	var employee: Status = employee_def.build()
 	main.player.apply_status(employee)
+	EventBus.employee_hired.emit(employee.definition_id)
 	exit()
 
 func _pick_random(n: int = 3) -> Array[EmployeeDefinition]:

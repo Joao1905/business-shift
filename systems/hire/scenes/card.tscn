@@ -2,7 +2,7 @@
 
 [ext_resource type="StyleBox" uid="uid://b06h4sbn5pqm0" path="res://systems/hire/assets/themes/card_theme.tres" id="1_dj1kv"]
 [ext_resource type="Script" uid="uid://c3fo5oj6xdgrx" path="res://systems/hire/scripts/HireCard.gd" id="2_alwss"]
-[ext_resource type="FontFile" uid="uid://cd411qua0m3mj" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="3_wxtnb"]
+[ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="3_wxtnb"]
 [ext_resource type="FontFile" uid="uid://bylmhi1b4mo0u" path="res://common/assets/fonts/PixelifySans-Regular.ttf" id="4_5l4yd"]
 
 [node name="Card" type="Panel" unique_id=1252219234]
