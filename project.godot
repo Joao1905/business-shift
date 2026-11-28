@@ -30,8 +30,9 @@ window/stretch/aspect="expand"
 folder_colors={
 "res://common/": "green",
 "res://common/assets/": "red",
-"res://mocks/": "gray",
 "res://systems/": "teal",
+"res://systems/battle/assets/": "red",
+"res://systems/battle/scripts/": "blue",
 "res://systems/events/assets/": "red",
 "res://systems/events/scenes/": "orange",
 "res://systems/events/scripts/": "blue",
@@ -46,6 +47,8 @@ folder_colors={
 "res://systems/status/employee/": "blue",
 "res://systems/status/event/": "blue",
 "res://systems/status/statuses/": "blue",
+"res://systems/title/assets/": "red",
+"res://systems/title/scripts/": "blue",
 "res://systems/ui/assets/": "red",
 "res://systems/ui/scenes/": "orange",
 "res://systems/ui/scripts/": "blue"

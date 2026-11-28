@@ -19,7 +19,7 @@ func initialize() -> void:
 	event_card.update_data(chosen_event_def)
 	var statuses: Array[Status] = chosen_event_def.build()
 	for status in statuses:
-		main.player.apply_status(status)
+		GameData.factory.apply_status(status)
 	
 func exit() -> void:
 	main.load_screen(MainController.SCREENS.MAP)

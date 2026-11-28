@@ -5,10 +5,10 @@ const ALL_BONUS: float = 0.05
 
 var _n_earned_bonuses: int = 0
 var _already_earned_this_stage: bool = false
-var _used_business_models: Dictionary[Player.BUSINESS_MODELS, bool] = {
-	Player.BUSINESS_MODELS.LABOR: false,
-	Player.BUSINESS_MODELS.TECH: false,
-	Player.BUSINESS_MODELS.PRODUCTION: false,
+var _used_business_models: Dictionary[FactoryStatsData.Type, bool] = {
+	FactoryStatsData.Type.LABOR: false,
+	FactoryStatsData.Type.TECHNOLOGY: false,
+	FactoryStatsData.Type.PRODUCTION: false,
 }
 
 func _init() -> void:
@@ -32,12 +32,12 @@ func _on_stage_started() -> void:
 	for key in _used_business_models.keys():
 		_used_business_models[key] = false
 	
-func _on_business_model_changed(new_model: Player.BUSINESS_MODELS, old_model: Player.BUSINESS_MODELS) -> void:
+func _on_business_model_changed(new_model: FactoryStatsData.Type, old_model: FactoryStatsData.Type) -> void:
 	_used_business_models[new_model] = true
 	if 	not _already_earned_this_stage \
-		and _used_business_models[Player.BUSINESS_MODELS.LABOR] \
-		and _used_business_models[Player.BUSINESS_MODELS.TECH] \
-		and _used_business_models[Player.BUSINESS_MODELS.PRODUCTION]:
+		and _used_business_models[FactoryStatsData.Type.LABOR] \
+		and _used_business_models[FactoryStatsData.Type.TECHNOLOGY] \
+		and _used_business_models[FactoryStatsData.Type.PRODUCTION]:
 		_n_earned_bonuses += 1
 		_already_earned_this_stage = true
 

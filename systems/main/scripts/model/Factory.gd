@@ -1,14 +1,10 @@
-class_name Player
+class_name Factory
+extends RefCounted
 
-enum BUSINESS_MODELS {LABOR = 0, TECH = 1, PRODUCTION = 2}
-
-var _balance: int = 700
-var current_business_model: int = BUSINESS_MODELS.LABOR
-var base_stats: Dictionary = {
-	BUSINESS_MODELS.LABOR: 10,
-	BUSINESS_MODELS.TECH: 10,
-	BUSINESS_MODELS.PRODUCTION: 10
-}
+var factory_name: String = ""
+var factory_stats: FactoryStats = null
+var factory_model : FactoryStatsData.Type = 0
+var _balance: int = 0
 var active_status: Array[Status] = []  # can be Array, O(n) is irrelevant for ~20 statuses
 
 # ---- Balance ----
@@ -21,20 +17,20 @@ func try_spend_money(money_to_spend: int) -> bool:
 		return false
 	self._balance -= money_to_spend
 	return true
-
+	
 # ---- Status Modifier (Player and Opponent) ----
 
 # Called whenever you want to calculate attributes based on active status
-func get_stat_breakdown(attr: int) -> Dictionary:
+func get_stat_breakdown(attr: FactoryStatsData.Type) -> Dictionary:
 	var mods: Dictionary = _aggregate_modifiers(attr, Status.Target.PLAYER)
 
 	return {
-		"base":       base_stats[attr],
+		"base":       factory_stats.stats[attr],
 		"flat_terms": mods.flat_terms,
 		"pct_terms":  mods.pct_terms,
 		"flat":       mods.flat,
 		"pct":        mods.pct,
-		"final":      maxf(0.0, (base_stats[attr] + mods.flat) * (1.0 + mods.pct)),
+		"final":      maxf(0.0, (factory_stats.stats[attr] + mods.flat) * (1.0 + mods.pct)),
 	}
 
 func get_opponent_modifiers(attr: int) -> Dictionary:
@@ -74,5 +70,3 @@ func has_status(def_id: String) -> bool:
 
 func get_status_by_definition(def_id: String) -> Array[Status]:
 	return active_status.filter(func(e): return e.definition_id == def_id)
-
-# ---- Other ----

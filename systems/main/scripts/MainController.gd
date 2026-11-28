@@ -1,20 +1,19 @@
 class_name MainController
 extends Node
 
-var player: Player
-enum SCREENS {MAP, TITLE, HIRE, EVENT}
+enum SCREENS {MAP, TITLE, HIRE, EVENT, BATTLE}
 @onready var screen_to_node: Dictionary[SCREENS, Node] = {
 	SCREENS.MAP: $Map,
 	SCREENS.TITLE: $TitleScreen,
 	SCREENS.HIRE: $HireScreen,
 	SCREENS.EVENT: $EventScreen,
+	SCREENS.BATTLE: $Battle,
 }
 
 var visible_screen: Node = null
 
 func _ready() -> void:
 	screen_to_node[SCREENS.MAP].map_node_clicked.connect(_on_map_node_clicked)
-	_initialize_game()
 	load_screen(SCREENS.TITLE)
 
 func load_screen(screen: SCREENS) -> void:
@@ -24,8 +23,11 @@ func load_screen(screen: SCREENS) -> void:
 	visible_screen = screen_to_node[screen]
 	visible_screen.visible = true
 
-func _initialize_game() -> void:
-	self.player = Player.new()
+func _reset_game() -> void:
+	screen_to_node[SCREENS.TITLE].reset()
+	screen_to_node[SCREENS.MAP].reset()
+	load_screen(SCREENS.TITLE)
+	
 
 func _hide_all_screens() -> void:
 	for screen in screen_to_node.values():

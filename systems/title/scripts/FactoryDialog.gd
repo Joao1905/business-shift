@@ -14,6 +14,9 @@ func _ready() -> void:
 	start_button.pressed.connect(_on_start_button)
 	close_button.pressed.connect(_on_close_button)
 
+func clear_input() -> void:
+	name_field.clear()
+
 func _on_start_button() -> void:
 	confirmed.emit(name_field.text)
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://eui1k0ioen3m"]
 
 [ext_resource type="Script" uid="uid://b24xc8eukt5gj" path="res://systems/events/scripts/EventController.gd" id="1_2qcbu"]
-[ext_resource type="FontFile" uid="uid://cd411qua0m3mj" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="1_3bpyp"]
+[ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="1_3bpyp"]
 [ext_resource type="StyleBox" uid="uid://boliwuqmerjcl" path="res://systems/events/assets/themes/event_card_theme.tres" id="2_ovo2w"]
 [ext_resource type="FontFile" uid="uid://bylmhi1b4mo0u" path="res://common/assets/fonts/PixelifySans-Regular.ttf" id="3_ovo2w"]
 [ext_resource type="Script" uid="uid://euwom5q4kp35" path="res://systems/events/scripts/EventCard.gd" id="4_n80by"]

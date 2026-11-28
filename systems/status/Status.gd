@@ -12,14 +12,14 @@ var stack_policy: StackPolicy = StackPolicy.REJECT
 var duration: Duration = Duration.PERMANENT
 var duration_value: int = 0
 
-var player: Player
+var factory: Factory
 var state: State = State.PENDING
 
 var _remaining: int = 0
 
-func activate(p: Player) -> void:
+func activate(f: Factory) -> void:
 	if state != State.PENDING: return
-	player = p
+	factory = f
 	state = State.ACTIVE
 	_remaining = duration_value
 	_on_activate()
@@ -62,5 +62,5 @@ func expire() -> void:
 	state = State.EXPIRED
 	_disconnect_duration()
 	_disconnect_other_signals()
-	player.active_status.erase(self)
+	factory.active_status.erase(self)
 	_on_expire()

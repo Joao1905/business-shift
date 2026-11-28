@@ -17,7 +17,7 @@ func _disconnect_other_signals() -> void:
 		EventBus.battle_won.disconnect(_on_battle_won)
 
 func _on_battle_won(_opp, attr) -> void:
-	if attr == Player.BUSINESS_MODELS.TECH:
+	if attr == FactoryStatsData.Type.TECHNOLOGY:
 		_earned_bonus = true
 
 func get_player_modifiers() -> Array[StatModifier]:
