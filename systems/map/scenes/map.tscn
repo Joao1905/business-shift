@@ -1,19 +1,21 @@
 [gd_scene format=3 uid="uid://cw4jcgkjhruqn"]
 
 [ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="1_aeeei"]
-[ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="1_aeeei"]
 [ext_resource type="Script" uid="uid://bprlsopbfkqsg" path="res://systems/map/scripts/MapController.gd" id="1_cctlr"]
 [ext_resource type="StyleBox" uid="uid://ds3qvjktg1a17" path="res://systems/map/assets/themes/map_panel.tres" id="2_ervbc"]
 [ext_resource type="StyleBox" uid="uid://l4p4wtkqtc8g" path="res://systems/map/assets/themes/map_node_enabled_selectable.tres" id="3_5rv6d"]
 [ext_resource type="Script" uid="uid://ce6oy1ny6xd2x" path="res://systems/map/scripts/MapNode.gd" id="3_ervbc"]
+[ext_resource type="PackedScene" uid="uid://b1xbbh8h3lie2" path="res://systems/battle/scenes/battle_renderer.tscn" id="6_cctlr"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y2f8h"]
 
 [node name="Control" type="Control" unique_id=1819397914 node_paths=PackedStringArray("root")]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_cctlr")
 root = NodePath("MarginContainer/VBoxContainer/Panel/MarginContainer/HBoxContainer/VBoxContainer/PanelContainer/1,1")
 
@@ -38,6 +40,7 @@ theme_override_constants/margin_bottom = 30
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=902712863]
 layout_mode = 2
+theme_override_constants/separation = 12
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=938798085]
 layout_mode = 2
@@ -49,6 +52,7 @@ theme_override_font_sizes/font_size = 48
 text = "history map"
 
 [node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=2146123709]
+custom_maximum_size = Vector2(-1, 530)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = ExtResource("2_ervbc")
@@ -989,3 +993,9 @@ theme_override_font_sizes/font_size = 24
 text = "Na"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Factory Data" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1403524311]
+layout_mode = 2
+
+[node name="BattleRenderer" parent="MarginContainer/VBoxContainer/Factory Data" unique_id=548920817 instance=ExtResource("6_cctlr")]
+layout_mode = 2
