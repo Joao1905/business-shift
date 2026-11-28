@@ -11,6 +11,10 @@ func _ready() -> void:
 	factory_dialog.confirmed.connect(_on_confirmed);
 	factory_dialog.dismissed.connect(_on_dismissed);
 
+func reset() -> void:
+	GameData.factory = null
+	factory_dialog.clear_input()
+
 # New Game Pressed
 func _on_new_game_pressed() -> void:
 	factory_dialog.visible = true

@@ -30,7 +30,6 @@ window/stretch/aspect="expand"
 folder_colors={
 "res://common/": "green",
 "res://common/assets/": "red",
-"res://mocks/": "gray",
 "res://systems/": "teal",
 "res://systems/battle/assets/": "red",
 "res://systems/battle/scripts/": "blue",

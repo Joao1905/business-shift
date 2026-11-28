@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func initialize() -> void:
 	_generate_random_cards()
-	balance.update_balance_text(main.player.get_balance())
+	balance.update_balance_text(GameData.factory.get_balance())
 	
 func _generate_random_cards() -> void:
 	var chosen_employees: Array[EmployeeDefinition] = _pick_random(cards.size())
@@ -35,11 +35,11 @@ func exit() -> void:
 	main.load_screen(MainController.SCREENS.MAP)
 
 func on_card_click(employee_def: EmployeeDefinition):
-	if not main.player.try_spend_money(employee_def.price):
+	if not GameData.factory.try_spend_money(employee_def.price):
 		return
 		
 	var employee: Status = employee_def.build()
-	main.player.apply_status(employee)
+	GameData.factory.apply_status(employee)
 	EventBus.employee_hired.emit(employee.definition_id)
 	exit()
 

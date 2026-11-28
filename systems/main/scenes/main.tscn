@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bsicj1xxdvanm" path="res://systems/main/scripts/MainController.gd" id="1_jacyw"]
 [ext_resource type="PackedScene" uid="uid://cw4jcgkjhruqn" path="res://systems/map/scenes/map.tscn" id="2_wn47p"]
-[ext_resource type="PackedScene" uid="uid://dak3q5omt8p7x" path="res://systems/hire/scenes/hire_screen.tscn" id="4_wn47p"]
-[ext_resource type="PackedScene" uid="uid://eui1k0ioen3m" path="res://systems/events/scenes/event_screen.tscn" id="5_5ah0n"]
 [ext_resource type="PackedScene" uid="uid://cdevqjipkdm2p" path="res://systems/title/scenes/title_screen.tscn" id="3_bemvd"]
 [ext_resource type="PackedScene" uid="uid://bc7kk1udac1e8" path="res://systems/battle/scenes/battle.tscn" id="4_bemvd"]
+[ext_resource type="PackedScene" uid="uid://dak3q5omt8p7x" path="res://systems/hire/scenes/hire_screen.tscn" id="4_wn47p"]
+[ext_resource type="PackedScene" uid="uid://eui1k0ioen3m" path="res://systems/events/scenes/event_screen.tscn" id="5_5ah0n"]
 
 [node name="Main" type="Control" unique_id=617358997]
 layout_mode = 3
@@ -28,9 +28,12 @@ layout_mode = 1
 
 [node name="HireScreen" parent="." unique_id=650434479 instance=ExtResource("4_wn47p")]
 visible = false
+layout_mode = 0
 
 [node name="EventScreen" parent="." unique_id=263073007 instance=ExtResource("5_5ah0n")]
 visible = false
+layout_mode = 0
+
 [node name="Battle" parent="." unique_id=22246929 instance=ExtResource("4_bemvd")]
 visible = false
 layout_mode = 1

@@ -1,7 +1,7 @@
 class_name FactoryStatsData
 extends Resource
 
-enum Type { LABOR, TECHNOLOGY, PRODUCTION }
+enum Type { LABOR = 0, TECHNOLOGY = 1, PRODUCTION = 2 }
 
 @export var type: Type
 @export var label: String = ""

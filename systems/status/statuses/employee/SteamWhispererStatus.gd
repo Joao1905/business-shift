@@ -29,7 +29,7 @@ func _disconnect_other_signals() -> void:
 # streak logic
 
 func _on_battle_resolved(_result) -> void:
-	if player.current_business_model == Player.BUSINESS_MODELS.PRODUCTION:
+	if factory.current_business_model == FactoryStatsData.Type.PRODUCTION:
 		_streak += 1
 		if _streak >= STREAK_REQUIRED:
 			_earned_bonus = true
@@ -47,7 +47,7 @@ func get_player_modifiers() -> Array[StatModifier]:
 	if _earned_bonus:
 		out.append(_make_mod(StatModifier.Attribute.PRODUCTION, PRODUCTION_BONUS))
 
-	if player.current_business_model != Player.BUSINESS_MODELS.PRODUCTION:
+	if factory.current_business_model != FactoryStatsData.Type.PRODUCTION:
 		out.append(_make_mod(StatModifier.Attribute.LABOR, -OFF_MODEL_PENALTY))
 		out.append(_make_mod(StatModifier.Attribute.TECH,  -OFF_MODEL_PENALTY))
 
