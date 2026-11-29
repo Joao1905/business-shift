@@ -19,7 +19,7 @@ text = "Placeholder"
 horizontal_alignment = 1
 
 [node name="FactoryCanvas" type="Control" parent="Vertical Separator" unique_id=914514016]
-custom_minimum_size = Vector2(300, 250)
+custom_minimum_size = Vector2(360, 240)
 clip_contents = true
 layout_mode = 2
 
