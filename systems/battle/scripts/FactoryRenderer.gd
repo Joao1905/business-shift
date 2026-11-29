@@ -2,7 +2,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var _placeholder = add_part(preload("res://systems/battle/assets/images/factory_placeholder.png"), Vector2(0, 0), 1)
+	var _placeholder = add_part(preload("res://systems/battle/assets/images/core_tile.png"), Vector2(0, 0), 1)
 	
 func add_part(tex: Texture2D, pos: Vector2, z := 0) -> Sprite2D:
 	var s = Sprite2D.new()
