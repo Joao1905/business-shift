@@ -22,4 +22,4 @@ func set_stat(stat: FactoryStatsData.Type, value: int) -> void:
 	# Assign and emit
 	if not initialized: initialized = true
 	stats[stat] = value
-	EventBus.stat_changed.emit.call_deferred(parent, stat)
+	EventBus.stat_changed.emit.call_deferred(parent, stat, value)

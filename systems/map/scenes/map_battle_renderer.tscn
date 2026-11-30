@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b75usiasb8svp"]
+
+[ext_resource type="Script" uid="uid://bhiog2i0ulko6" path="res://systems/battle/scripts/BattleRenderer.gd" id="1_5hupa"]
+[ext_resource type="StyleBox" uid="uid://ds3qvjktg1a17" path="res://systems/map/assets/themes/map_panel.tres" id="1_8kelo"]
+[ext_resource type="Script" uid="uid://bf6cxh36cw3lu" path="res://systems/battle/scripts/FactoryRenderer.gd" id="2_onm5n"]
+[ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="3_dwrqg"]
+
+[node name="BattleRenderer" type="PanelContainer" unique_id=548920817]
+custom_minimum_size = Vector2(130, 130)
+custom_maximum_size = Vector2(130, 130)
+offset_right = 130.0
+offset_bottom = 130.0
+theme_override_styles/panel = ExtResource("1_8kelo")
+script = ExtResource("1_5hupa")
+
+[node name="Vertical Separator" type="VBoxContainer" parent="." unique_id=1926509317]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FactoryNameMargin" type="MarginContainer" parent="Vertical Separator" unique_id=1334197280]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="FactoryName" type="Label" parent="Vertical Separator/FactoryNameMargin" unique_id=419570821]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_dwrqg")
+text = "title"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="FactoryCanvas" type="Control" parent="Vertical Separator" unique_id=914514016]
+custom_minimum_size = Vector2(120, 80)
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FactoryRenderer" type="Node2D" parent="Vertical Separator/FactoryCanvas" unique_id=948225896]
+unique_name_in_owner = true
+script = ExtResource("2_onm5n")
+offset = Vector2(-25, -80)
+factory_scale = 0.4

@@ -5,8 +5,10 @@
 [ext_resource type="StyleBox" uid="uid://ds3qvjktg1a17" path="res://systems/map/assets/themes/map_panel.tres" id="2_ervbc"]
 [ext_resource type="StyleBox" uid="uid://l4p4wtkqtc8g" path="res://systems/map/assets/themes/map_node_enabled_selectable.tres" id="3_5rv6d"]
 [ext_resource type="Script" uid="uid://ce6oy1ny6xd2x" path="res://systems/map/scripts/MapNode.gd" id="3_ervbc"]
-[ext_resource type="PackedScene" uid="uid://b1xbbh8h3lie2" path="res://systems/battle/scenes/battle_renderer.tscn" id="6_cctlr"]
 [ext_resource type="Script" uid="uid://u0b7gy15oywp" path="res://systems/map/scripts/UserFactoryData.gd" id="6_jgvb5"]
+[ext_resource type="PackedScene" uid="uid://b75usiasb8svp" path="res://systems/map/scenes/map_battle_renderer.tscn" id="7_jgvb5"]
+[ext_resource type="Script" uid="uid://c8m7ifa3jvx14" path="res://systems/map/scripts/DisplayAttributes.gd" id="8_yh4gn"]
+[ext_resource type="Script" uid="uid://ny3twd1i8jh3" path="res://systems/map/scripts/StatBar.gd" id="9_xyx1h"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y2f8h"]
 
@@ -53,6 +55,7 @@ theme_override_font_sizes/font_size = 48
 text = "history map"
 
 [node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=2146123709]
+custom_minimum_size = Vector2(0, 530)
 custom_maximum_size = Vector2(-1, 530)
 layout_mode = 2
 size_flags_vertical = 3
@@ -995,10 +998,59 @@ text = "Na"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Factory Data" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1403524311]
+[node name="Factory Data" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1403524311 node_paths=PackedStringArray("battle_renderer")]
 layout_mode = 2
 script = ExtResource("6_jgvb5")
+battle_renderer = NodePath("BattleRenderer")
 
-[node name="BattleRenderer" parent="MarginContainer/VBoxContainer/Factory Data" unique_id=548920817 instance=ExtResource("6_cctlr")]
-unique_name_in_owner = true
+[node name="BattleRenderer" parent="MarginContainer/VBoxContainer/Factory Data" unique_id=548920817 instance=ExtResource("7_jgvb5")]
 layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Factory Data" unique_id=515732541]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+script = ExtResource("8_yh4gn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer" unique_id=482041431]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Labor" type="ProgressBar" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer" unique_id=717852830]
+layout_mode = 2
+size_flags_vertical = 2
+max_value = 1000.0
+step = 1.0
+script = ExtResource("9_xyx1h")
+
+[node name="Technology" type="ProgressBar" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer" unique_id=128070139]
+layout_mode = 2
+size_flags_vertical = 2
+max_value = 1000.0
+step = 1.0
+script = ExtResource("9_xyx1h")
+
+[node name="Production" type="ProgressBar" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer" unique_id=814640696]
+layout_mode = 2
+size_flags_vertical = 2
+max_value = 1000.0
+step = 1.0
+script = ExtResource("9_xyx1h")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer" unique_id=1718701842]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer/MarginContainer" unique_id=1408148815]
+layout_mode = 2
+
+[node name="Stage" type="Label" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=38546078]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_aeeei")
+text = "stage"
+
+[node name="Balance" type="Label" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=453207616]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_aeeei")
+text = "$ balance"

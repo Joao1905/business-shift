@@ -17,4 +17,5 @@ signal employee_hired(employee_id: String)
 
 # Emitted by Factory Changes/Initialization
 signal factory_name_assigned(factory: Factory)
-signal stat_changed(factory: Factory, stat_type: FactoryStatsData.Type)
+signal stat_changed(factory: Factory, stat_type: FactoryStatsData.Type, value: int)
+signal balance_changed(new_balance: int)
