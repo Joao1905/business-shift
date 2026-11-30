@@ -6,11 +6,16 @@ var factory_name: String = "":
 	set(value):
 		factory_name = value
 		EventBus.factory_name_assigned.emit.call_deferred(self)
-		
+
+# Factory Balance
+var _balance: int = 0:
+	set(value):
+		_balance = value
+		EventBus.balance_changed.emit.call_deferred(value)
+
 # Factory Stats and Model
 var factory_stats: FactoryStats = FactoryStats.new(self)
 var factory_model : FactoryStatsData.Type = 0
-var _balance: int = 0
 var active_status: Array[Status] = []  # can be Array, O(n) is irrelevant for ~20 statuses
 
 # Initialization

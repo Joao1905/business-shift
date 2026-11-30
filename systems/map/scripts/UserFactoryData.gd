@@ -1,9 +1,10 @@
 extends Node
 
-@onready var battle_renderer : BattleRenderer = %BattleRenderer
+@export var battle_renderer : BattleRenderer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	assert(battle_renderer)
 	EventBus.factory_name_assigned.connect(_refresh_renderer_name)
 	EventBus.stat_changed.connect(_refresh_renderer_stats)
 	

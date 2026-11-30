@@ -12,6 +12,13 @@ const SMOKE_SHADER: Shader = preload("res://systems/battle/assets/shaders/smoke.
 # Draw order of the layers (higher = in front)
 enum Z { CHIMNEYS, STRUCTURE, GAS_TANKS, SMOKE }
 
+@export var offset: Vector2 = Vector2.ZERO
+
+@export_range(0.1, 10.0, 0.1, "or_greater") var factory_scale := 1.0:
+	set(value):
+		factory_scale = value
+		scale = Vector2.ONE * value
+
 ## Size of the drawing area. The factory is centered on, and sits at the bottom of, this rectangle.
 @export var canvas_size := Vector2(360.0, 240.0):
 	set(value):
@@ -246,6 +253,7 @@ func _add_layer(layer_name: String, z: int) -> Node2D:
 	var layer := Node2D.new()
 	layer.name = layer_name
 	layer.z_index = z
+	layer.position += offset
 	add_child(layer)
 	return layer
 
