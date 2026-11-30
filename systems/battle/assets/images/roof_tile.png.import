@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2gb07jhlenia"
-path="res://.godot/imported/factory_placeholder.png-223c8fcf8313d4e785bdfbe25aec7016.ctex"
+uid="uid://spwxf2gxom6"
+path="res://.godot/imported/roof_tile.png-899e1c8699a8d22f2eb27cd5badb0425.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://systems/battle/assets/images/factory_placeholder.png"
-dest_files=["res://.godot/imported/factory_placeholder.png-223c8fcf8313d4e785bdfbe25aec7016.ctex"]
+source_file="res://systems/battle/assets/images/roof_tile.png"
+dest_files=["res://.godot/imported/roof_tile.png-899e1c8699a8d22f2eb27cd5badb0425.ctex"]
 
 [params]
 

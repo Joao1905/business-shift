@@ -14,3 +14,7 @@ signal business_model_changed(new_model: FactoryStatsData.Type, old_model: Facto
 
 # Emited by Hires
 signal employee_hired(employee_id: String)
+
+# Emitted by Factory Changes/Initialization
+signal factory_name_assigned(factory: Factory)
+signal stat_changed(factory: Factory, stat_type: FactoryStatsData.Type)

@@ -1,14 +1,23 @@
 class_name Factory
 extends RefCounted
 
-var factory_name: String = ""
-var factory_stats: FactoryStats = null
+# Factory Name
+var factory_name: String = "":
+	set(value):
+		factory_name = value
+		EventBus.factory_name_assigned.emit.call_deferred(self)
+		
+# Factory Stats and Model
+var factory_stats: FactoryStats = FactoryStats.new(self)
 var factory_model : FactoryStatsData.Type = 0
 var _balance: int = 0
 var active_status: Array[Status] = []  # can be Array, O(n) is irrelevant for ~20 statuses
 
-# ---- Balance ----
+# Initialization
+func _init(factory_name: String) -> void:
+	self.factory_name = factory_name
 
+# ---- Balance ----
 func get_balance() -> int:
 	return self._balance
 
