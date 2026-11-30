@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://u0b7gy15oywp" path="res://systems/map/scripts/UserFactoryData.gd" id="6_jgvb5"]
 [ext_resource type="PackedScene" uid="uid://b75usiasb8svp" path="res://systems/map/scenes/map_battle_renderer.tscn" id="7_jgvb5"]
 [ext_resource type="Script" uid="uid://c8m7ifa3jvx14" path="res://systems/map/scripts/DisplayAttributes.gd" id="8_yh4gn"]
+[ext_resource type="Script" uid="uid://ny3twd1i8jh3" path="res://systems/map/scripts/StatBar.gd" id="9_xyx1h"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y2f8h"]
 
@@ -1020,18 +1021,21 @@ layout_mode = 2
 size_flags_vertical = 2
 max_value = 1000.0
 step = 1.0
+script = ExtResource("9_xyx1h")
 
 [node name="Technology" type="ProgressBar" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer" unique_id=128070139]
 layout_mode = 2
 size_flags_vertical = 2
 max_value = 1000.0
 step = 1.0
+script = ExtResource("9_xyx1h")
 
 [node name="Production" type="ProgressBar" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer" unique_id=814640696]
 layout_mode = 2
 size_flags_vertical = 2
 max_value = 1000.0
 step = 1.0
+script = ExtResource("9_xyx1h")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer" unique_id=1718701842]
 layout_mode = 2

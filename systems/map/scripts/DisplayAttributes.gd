@@ -15,7 +15,7 @@ func _ready() -> void:
 	EventBus.stage_started.connect(_on_stage_started)
 	EventBus.balance_changed.connect(_on_balance_change)
 	
-	stage_label.text = "turn 0, stage 0"
+	stage_label.text = "stage 0,  turn 0"
 	balance_label.text = "$ 0"
 
 func _on_stat_change(factory: Factory, stat_type: FactoryStatsData.Type, value: int) -> void:
@@ -26,11 +26,11 @@ func _on_stat_change(factory: Factory, stat_type: FactoryStatsData.Type, value: 
 
 func _on_map_turn_started(new_turn_number: int) -> void:
 	_map_turn = new_turn_number
-	stage_label.text = "turn " + str(_map_turn) + ", stage " + str(_map_stage)
+	stage_label.text = "stage " + str(_map_stage) + ", turn " + str(_map_turn)
 
 func _on_stage_started(stage: int) -> void:
 	_map_stage = stage
-	stage_label.text = "turn " + str(_map_turn) + ", stage " + str(_map_stage)
+	stage_label.text = "stage " + str(_map_stage) + ", turn " + str(_map_turn)
 
 func _on_balance_change(new_balance: int) -> void:
 	balance_label.text = "$ " + str(new_balance)
