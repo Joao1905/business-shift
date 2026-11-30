@@ -15,7 +15,7 @@ func _ready() -> void:
 	EventBus.stage_started.connect(_on_stage_started)
 	EventBus.balance_changed.connect(_on_balance_change)
 	
-	stage_label.text = "stage 0,  turn 0"
+	stage_label.text = "stage 0, turn 0"
 	balance_label.text = "$ 0"
 
 func _on_stat_change(factory: Factory, stat_type: FactoryStatsData.Type, value: int) -> void:
