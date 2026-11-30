@@ -6,6 +6,7 @@
 [ext_resource type="StyleBox" uid="uid://l4p4wtkqtc8g" path="res://systems/map/assets/themes/map_node_enabled_selectable.tres" id="3_5rv6d"]
 [ext_resource type="Script" uid="uid://ce6oy1ny6xd2x" path="res://systems/map/scripts/MapNode.gd" id="3_ervbc"]
 [ext_resource type="PackedScene" uid="uid://b1xbbh8h3lie2" path="res://systems/battle/scenes/battle_renderer.tscn" id="6_cctlr"]
+[ext_resource type="Script" uid="uid://u0b7gy15oywp" path="res://systems/map/scripts/UserFactoryData.gd" id="6_jgvb5"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y2f8h"]
 
@@ -996,6 +997,8 @@ vertical_alignment = 1
 
 [node name="Factory Data" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1403524311]
 layout_mode = 2
+script = ExtResource("6_jgvb5")
 
 [node name="BattleRenderer" parent="MarginContainer/VBoxContainer/Factory Data" unique_id=548920817 instance=ExtResource("6_cctlr")]
+unique_name_in_owner = true
 layout_mode = 2

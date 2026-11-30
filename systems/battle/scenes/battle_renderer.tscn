@@ -24,4 +24,5 @@ clip_contents = true
 layout_mode = 2
 
 [node name="FactoryRenderer" type="Node2D" parent="Vertical Separator/FactoryCanvas" unique_id=948225896]
+unique_name_in_owner = true
 script = ExtResource("2_jdhqp")

@@ -21,9 +21,7 @@ func _on_new_game_pressed() -> void:
 
 func _on_confirmed(factory_name: String) -> void:
 	# Initialize factory
-	GameData.factory = Factory.new()
-	GameData.factory.factory_name = factory_name
-	GameData.factory.factory_stats = FactoryStats.initialize_stats(10, 10, 10)
+	GameData.factory = Factory.new(factory_name)
 	GameData.factory.factory_model = FactoryStatsData.Type.LABOR
 	
 	# Set Visible

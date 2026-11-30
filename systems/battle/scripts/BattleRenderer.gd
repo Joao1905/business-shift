@@ -1,8 +1,29 @@
 class_name BattleRenderer
 extends PanelContainer
 
-@onready var factory_name : Label = %FactoryName
+# Input
+var factory_name : String = "":
+	set(value):
+		factory_name = value
+		factory_label.text = factory_name
+		
+## Labor Stat
+var labor := 0.0:
+	set(value):
+		labor = value
+		factory_renderer.labor = labor
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	factory_name.text = "Factory Name Placeholder"
+## Technology Stat
+var technology := 0.0:
+	set(value):
+		technology = value
+		factory_renderer.technology = technology
+
+## Production Stat
+var production := 0.0:
+	set(value):
+		production = value
+		factory_renderer.production = production
+
+@onready var factory_label : Label = %FactoryName
+@onready var factory_renderer : FactoryRenderer = %FactoryRenderer
