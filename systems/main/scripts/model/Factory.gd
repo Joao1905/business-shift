@@ -15,7 +15,10 @@ var _balance: int = 0:
 
 # Factory Stats and Model
 var factory_stats: FactoryStats = FactoryStats.new(self)
-var factory_model : FactoryStatsData.Type = 0
+var factory_model : FactoryStatsData.Type = 0:
+	set(value):
+		EventBus.business_model_changed.emit.call_deferred(self, value, factory_model)
+		factory_model = value
 var active_status: Array[Status] = []  # can be Array, O(n) is irrelevant for ~20 statuses
 
 # Initialization
@@ -84,3 +87,7 @@ func has_status(def_id: String) -> bool:
 
 func get_status_by_definition(def_id: String) -> Array[Status]:
 	return active_status.filter(func(e): return e.definition_id == def_id)
+	
+# Guard for checking if a given factory belongs to player
+func is_player_factory() -> bool: 
+	return self == GameData.factory

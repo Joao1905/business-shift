@@ -36,7 +36,11 @@ func _on_battle_resolved(_result) -> void:
 	else:
 		_streak = 0
 
-func _on_model_changed(_new_model: int, _old_model: int) -> void:
+func _on_model_changed(factory: Factory, _new_model: int, _old_model: int) -> void:
+	# Ensure player factory
+	if (not factory.is_player_factory()):
+		return
+		
 	_streak = 0
 
 # modifiers
