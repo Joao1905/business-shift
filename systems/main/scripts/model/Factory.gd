@@ -15,7 +15,10 @@ var _balance: int = 0:
 
 # Factory Stats and Model
 var factory_stats: FactoryStats = FactoryStats.new(self)
-var factory_model : FactoryStatsData.Type = 0
+var factory_model : FactoryStatsData.Type = 0:
+	set(value):
+		EventBus.business_model_changed.emit.call_deferred(self, value, factory_model)
+		factory_model = value
 var active_status: Array[Status] = []  # can be Array, O(n) is irrelevant for ~20 statuses
 
 # Initialization
@@ -31,12 +34,17 @@ func try_spend_money(money_to_spend: int) -> bool:
 		return false
 	self._balance -= money_to_spend
 	return true
+
+func add_balance(money: int) -> void:
+	if money <= 0: return
+	self._balance += money
 	
 # ---- Status Modifier (Player and Opponent) ----
 
 # Called whenever you want to calculate attributes based on active status
 func get_stat_breakdown(attr: FactoryStatsData.Type) -> Dictionary:
-	var mods: Dictionary = _aggregate_modifiers(attr, Status.Target.PLAYER)
+	var stat_attr: StatModifier.Attribute = _factory_attr_to_status_att(attr)
+	var mods: Dictionary = _aggregate_modifiers(stat_attr, Status.Target.PLAYER)
 
 	return {
 		"base":       factory_stats.stats[attr],
@@ -47,14 +55,25 @@ func get_stat_breakdown(attr: FactoryStatsData.Type) -> Dictionary:
 		"final":      maxf(0.0, (factory_stats.stats[attr] + mods.flat) * (1.0 + mods.pct)),
 	}
 
-func get_opponent_modifiers(attr: int) -> Dictionary:
-	return _aggregate_modifiers(attr, Status.Target.OPPONENT)
+func get_opponent_modifiers(attr: FactoryStatsData.Type, enemy: EnemyFactory) -> Dictionary:
+	var stat_attr: StatModifier.Attribute = _factory_attr_to_status_att(attr)
+	var mods: Dictionary = _aggregate_modifiers(stat_attr, Status.Target.OPPONENT)
 
-func _aggregate_modifiers(attr: int, for_target: Status.Target) -> Dictionary:
+	return {
+		"base":       enemy.factory_stats.stats[attr],
+		"flat_terms": mods.flat_terms,
+		"pct_terms":  mods.pct_terms,
+		"flat":       mods.flat,
+		"pct":        mods.pct,
+		"final":      maxf(0.0, (enemy.factory_stats.stats[attr] + mods.flat) * (1.0 + mods.pct)),
+	}
+
+func _aggregate_modifiers(attr: StatModifier.Attribute, for_target: Status.Target) -> Dictionary:
 	var flat_terms: Array = []
 	var pct_terms:  Array = []
 	for status in active_status:
-		for stat_modifier in status.get_modifiers(for_target):
+		var modifiers: Array[StatModifier] = status.get_player_modifiers() if for_target == Status.Target.PLAYER else status.get_opponent_modifiers()
+		for stat_modifier in modifiers:
 			if stat_modifier.attribute != attr and stat_modifier.attribute != StatModifier.Attribute.ALL:
 				continue
 			var term := {"name": stat_modifier.display_name, "value": stat_modifier.value}
@@ -66,6 +85,14 @@ func _aggregate_modifiers(attr: int, for_target: Status.Target) -> Dictionary:
 	var pct: float = 0.0
 	for t in pct_terms:  pct += t.value
 	return {"flat_terms": flat_terms, "pct_terms": pct_terms, "flat": flat, "pct": pct}
+
+func _factory_attr_to_status_att(factory_attr: FactoryStatsData.Type) -> StatModifier.Attribute:
+	var map: Dictionary[FactoryStatsData.Type, StatModifier.Attribute] = {
+		FactoryStatsData.Type.LABOR: StatModifier.Attribute.LABOR,
+		FactoryStatsData.Type.TECHNOLOGY: StatModifier.Attribute.TECH,
+		FactoryStatsData.Type.PRODUCTION: StatModifier.Attribute.PRODUCTION,
+	}
+	return map[factory_attr]
 
 # Called by Events and HireEmployees UIs when player chooses an option
 func apply_status(e: Status) -> void:
@@ -84,3 +111,7 @@ func has_status(def_id: String) -> bool:
 
 func get_status_by_definition(def_id: String) -> Array[Status]:
 	return active_status.filter(func(e): return e.definition_id == def_id)
+	
+# Guard for checking if a given factory belongs to player
+func is_player_factory() -> bool: 
+	return self == GameData.factory

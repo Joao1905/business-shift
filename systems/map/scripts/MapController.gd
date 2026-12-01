@@ -19,6 +19,7 @@ func reset() -> void:
 	if (current_node):
 		_reset_nodes(root)
 	_initialize()
+	EventBus.stage_started.emit(self.global_stage)
 
 
 func notify_node_click(node: MapNode) -> void:
@@ -26,6 +27,8 @@ func notify_node_click(node: MapNode) -> void:
 		return
 		
 	if node.coordinates == MapConfigs.LAST_NODE_COORD:
+		_update_globals(node)
+		map_node_clicked.emit(node)	
 		return reset()
 	
 	_disable_not_chosen_nodes()
@@ -62,6 +65,6 @@ func _update_globals(clicked_node: Node) -> void:
 	self.global_turn += 1
 	EventBus.map_turn_started.emit(self.global_turn)
 	
-	if (clicked_node.coordinates == MapConfigs.FIRST_NODE_COORD):
+	if (clicked_node.coordinates == MapConfigs.LAST_NODE_COORD):
 		self.global_stage += 1
 		EventBus.stage_started.emit(self.global_stage)

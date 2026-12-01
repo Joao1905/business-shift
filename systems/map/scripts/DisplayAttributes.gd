@@ -19,6 +19,10 @@ func _ready() -> void:
 	balance_label.text = "$ 0"
 
 func _on_stat_change(factory: Factory, stat_type: FactoryStatsData.Type, value: int) -> void:
+	# Ensure player factory
+	if (not factory.is_player_factory()):
+		return
+	
 	match stat_type:
 		FactoryStatsData.Type.LABOR: labor.value = value
 		FactoryStatsData.Type.TECHNOLOGY: technology.value = value
@@ -26,11 +30,11 @@ func _on_stat_change(factory: Factory, stat_type: FactoryStatsData.Type, value: 
 
 func _on_map_turn_started(new_turn_number: int) -> void:
 	_map_turn = new_turn_number
-	stage_label.text = "stage " + str(_map_stage) + ", turn " + str(_map_turn)
+	stage_label.text = "stage " + str(_map_stage) + ", turn " + str(_map_turn%7)
 
 func _on_stage_started(stage: int) -> void:
 	_map_stage = stage
-	stage_label.text = "stage " + str(_map_stage) + ", turn " + str(_map_turn)
+	stage_label.text = "stage " + str(_map_stage) + ", turn " + str(_map_turn%7)
 
 func _on_balance_change(new_balance: int) -> void:
 	balance_label.text = "$ " + str(new_balance)

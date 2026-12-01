@@ -17,4 +17,6 @@ func hide_siblings() -> void:
 
 func show_immediate_options() -> void:
 	for child: CanvasItem in find_children("*", "UiMenuOption", false, false):
+		# Show element and its attached components
 		child.visible = true
+		if (child is UiMenuOption): (child as UiMenuOption).set_components_visibility(true)

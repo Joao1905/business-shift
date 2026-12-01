@@ -23,6 +23,7 @@ func _on_confirmed(factory_name: String) -> void:
 	# Initialize factory
 	GameData.factory = Factory.new(factory_name)
 	GameData.factory.factory_model = FactoryStatsData.Type.LABOR
+	GameData.factory.factory_stats.set_all(GameData.INITIAL_STATS) 
 	
 	# Set Visible
 	factory_dialog.visible = false

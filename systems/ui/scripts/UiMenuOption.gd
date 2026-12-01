@@ -73,8 +73,8 @@ func _find_parent_menu() -> UiMenu:
 		current = current.get_parent()
 	return null
 	
-func hide_components() -> void:
-	%Components.visible = false
+func set_components_visibility(state: bool) -> void:
+	%Components.visible = state
 	
 func set_disabled(value: bool) -> void:
 	button.disabled = value  # greyed out via the theme, can't be pressed	

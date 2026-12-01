@@ -32,7 +32,11 @@ func _on_stage_started() -> void:
 	for key in _used_business_models.keys():
 		_used_business_models[key] = false
 	
-func _on_business_model_changed(new_model: FactoryStatsData.Type, old_model: FactoryStatsData.Type) -> void:
+func _on_business_model_changed(factory: Factory, new_model: FactoryStatsData.Type, old_model: FactoryStatsData.Type) -> void:
+	# Ensure player factory
+	if (not factory.is_player_factory()):
+		return
+	
 	_used_business_models[new_model] = true
 	if 	not _already_earned_this_stage \
 		and _used_business_models[FactoryStatsData.Type.LABOR] \

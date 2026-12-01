@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_43n0m")
+type = 1
 label = "Technology"
 color = Color(0.8901961, 0.31764707, 0.09019608, 1)
 metadata/_custom_type_script = "uid://bhrd6bshm60yq"
