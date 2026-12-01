@@ -14,6 +14,7 @@ func _ready() -> void:
 	EventBus.map_turn_started.connect(_on_map_turn_started)
 	EventBus.stage_started.connect(_on_stage_started)
 	EventBus.balance_changed.connect(_on_balance_change)
+	EventBus.game_reset.connect(_on_reset)
 	
 	stage_label.text = "stage 0, turn 0"
 	balance_label.text = "$ 0"
@@ -38,3 +39,7 @@ func _on_stage_started(stage: int) -> void:
 
 func _on_balance_change(new_balance: int) -> void:
 	balance_label.text = "$ " + str(new_balance)
+	
+func _on_reset() -> void:
+	stage_label.text = "stage 0, turn 0"
+	balance_label.text = "$ 0"

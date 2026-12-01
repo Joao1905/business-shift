@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bc7kk1udac1e8" path="res://systems/battle/scenes/battle.tscn" id="4_bemvd"]
 [ext_resource type="PackedScene" uid="uid://dak3q5omt8p7x" path="res://systems/hire/scenes/hire_screen.tscn" id="4_wn47p"]
 [ext_resource type="PackedScene" uid="uid://eui1k0ioen3m" path="res://systems/events/scenes/event_screen.tscn" id="5_5ah0n"]
+[ext_resource type="PackedScene" uid="uid://h25sesjka5yt" path="res://systems/game_over/scenes/game_over.tscn" id="8_8kvck"]
 
 [node name="Main" type="Control" unique_id=617358997]
 layout_mode = 3
@@ -47,3 +48,10 @@ layout_mode = 1
 top_level = true
 z_index = 10
 layout_mode = 1
+
+[node name="GameOver" parent="." unique_id=1861121600 node_paths=PackedStringArray("main") instance=ExtResource("8_8kvck")]
+visible = false
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 770.0
+main = NodePath("..")

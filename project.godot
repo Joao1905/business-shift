@@ -37,6 +37,8 @@ folder_colors={
 "res://systems/events/assets/": "red",
 "res://systems/events/scenes/": "orange",
 "res://systems/events/scripts/": "blue",
+"res://systems/game_over/scenes/": "orange",
+"res://systems/game_over/scripts/": "blue",
 "res://systems/help/assets/": "red",
 "res://systems/help/scenes/": "orange",
 "res://systems/help/scripts/": "blue",
