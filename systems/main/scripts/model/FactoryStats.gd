@@ -19,8 +19,15 @@ func set_stat(stat: FactoryStatsData.Type, value: int) -> void:
 	# Ensure something changed
 	if (get_stat(stat) == value):
 		return
-		
+	
+	if (value < 0):
+		value = 0
+	
 	# Assign and emit
 	if not initialized: initialized = true
 	stats[stat] = value
 	EventBus.stat_changed.emit.call_deferred(parent, stat, value)
+
+func set_all(value: int) -> void:
+	for stat: FactoryStatsData.Type in stats.keys():
+		set_stat(stat, value)

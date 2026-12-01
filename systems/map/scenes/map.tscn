@@ -2,15 +2,24 @@
 
 [ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="1_aeeei"]
 [ext_resource type="Script" uid="uid://bprlsopbfkqsg" path="res://systems/map/scripts/MapController.gd" id="1_cctlr"]
-[ext_resource type="StyleBox" uid="uid://ds3qvjktg1a17" path="res://systems/map/assets/themes/map_panel.tres" id="2_ervbc"]
 [ext_resource type="StyleBox" uid="uid://l4p4wtkqtc8g" path="res://systems/map/assets/themes/map_node_enabled_selectable.tres" id="3_5rv6d"]
 [ext_resource type="Script" uid="uid://ce6oy1ny6xd2x" path="res://systems/map/scripts/MapNode.gd" id="3_ervbc"]
+[ext_resource type="StyleBox" uid="uid://d4htewrecidgb" path="res://systems/help/assets/themes/help_screen.tres" id="3_xyx1h"]
 [ext_resource type="Script" uid="uid://u0b7gy15oywp" path="res://systems/map/scripts/UserFactoryData.gd" id="6_jgvb5"]
 [ext_resource type="PackedScene" uid="uid://b75usiasb8svp" path="res://systems/map/scenes/map_battle_renderer.tscn" id="7_jgvb5"]
 [ext_resource type="Script" uid="uid://c8m7ifa3jvx14" path="res://systems/map/scripts/DisplayAttributes.gd" id="8_yh4gn"]
 [ext_resource type="Script" uid="uid://ny3twd1i8jh3" path="res://systems/map/scripts/StatBar.gd" id="9_xyx1h"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y2f8h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ane3d"]
+bg_color = Color(0.89, 0.3471, 0.3471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5uyxy"]
+bg_color = Color(1, 0.52699995, 0.33999997, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_350v7"]
+bg_color = Color(1, 0.964, 0.27999997, 1)
 
 [node name="Control" type="Control" unique_id=1819397914 node_paths=PackedStringArray("root")]
 layout_mode = 3
@@ -59,7 +68,7 @@ custom_minimum_size = Vector2(0, 530)
 custom_maximum_size = Vector2(-1, 530)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = ExtResource("2_ervbc")
+theme_override_styles/panel = ExtResource("3_xyx1h")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Panel" unique_id=1570727404]
 layout_mode = 1
@@ -1005,6 +1014,7 @@ battle_renderer = NodePath("BattleRenderer")
 
 [node name="BattleRenderer" parent="MarginContainer/VBoxContainer/Factory Data" unique_id=548920817 instance=ExtResource("7_jgvb5")]
 layout_mode = 2
+theme_override_styles/panel = ExtResource("3_xyx1h")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Factory Data" unique_id=515732541]
 layout_mode = 2
@@ -1019,23 +1029,65 @@ size_flags_horizontal = 3
 [node name="Labor" type="ProgressBar" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer" unique_id=717852830]
 layout_mode = 2
 size_flags_vertical = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_ane3d")
 max_value = 1000.0
 step = 1.0
 script = ExtResource("9_xyx1h")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer/Labor" unique_id=1113214487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_aeeei")
+text = "   labor"
+vertical_alignment = 1
 
 [node name="Technology" type="ProgressBar" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer" unique_id=128070139]
 layout_mode = 2
 size_flags_vertical = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_5uyxy")
 max_value = 1000.0
 step = 1.0
 script = ExtResource("9_xyx1h")
 
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer/Technology" unique_id=1494678020]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_aeeei")
+text = "   technology"
+vertical_alignment = 1
+
 [node name="Production" type="ProgressBar" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer" unique_id=814640696]
 layout_mode = 2
 size_flags_vertical = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_350v7")
 max_value = 1000.0
 step = 1.0
 script = ExtResource("9_xyx1h")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer/Production" unique_id=1022460334]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_aeeei")
+text = "   production"
+vertical_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Factory Data/MarginContainer/VBoxContainer" unique_id=1718701842]
 layout_mode = 2

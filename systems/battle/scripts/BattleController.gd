@@ -16,6 +16,8 @@ extends Node
 # Battle Start / Setup
 # ------------------------------------------------
 
+var _changed_business_model: bool = false
+
 func _ready() -> void:
 	map_controller.map_node_clicked.connect(_on_node_clicked)
 	battle_menu_handler.takeover_option_selected.connect(_on_takeover_option_selected)
@@ -25,7 +27,10 @@ func _ready() -> void:
 func _on_node_clicked(node: MapNode) -> void:
 	if (not _is_battle(node)):
 		return;
-		
+	
+	# Reset environment
+	_changed_business_model = false	
+	
 	# Load Battle Screen
 	_setup_battle()
 	main_controller.load_screen(MainController.SCREENS.BATTLE);
@@ -51,9 +56,25 @@ func _setup_battle() -> void:
 # Battle options callbacks
 # ------------------------------------------------
 func _on_takeover_option_selected() -> void:
-	pass
+	if not GameData.enemy_factory:
+		return push_error("No enemy factory")
+		
+	var result: int = BattleTakeover.calculate_results(GameData.factory ,GameData.enemy_factory, _changed_business_model)
+	
+	if result > 0:
+		EventBus.battle_won.emit(GameData.enemy_factory, GameData.factory.factory_model)
+		GameData.factory.add_balance(BattleTakeover.MONEY_ON_VICTORY)
+	if result < 0:
+		EventBus.battle_lost.emit(GameData.enemy_factory, GameData.factory.factory_model)
+		
+	EventBus.battle_resolved.emit(result)
+	
+	var new_stat: int = mini(GameData.factory.factory_stats.get_stat(GameData.factory.factory_model) + result, 80)
+	GameData.factory.factory_stats.set_stat(GameData.factory.factory_model, maxi(new_stat, 0))
+	main_controller.load_screen(main_controller.SCREENS.MAP)
 
 func _on_shift_option_selected(data: FactoryStatsData) -> void:
+	_changed_business_model = true
 	GameData.factory.factory_model = data.type
 	battle_menu_handler.reset_menu()
 	

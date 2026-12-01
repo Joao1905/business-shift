@@ -9,7 +9,7 @@ signal stage_started(stage: int)
 signal battle_started(opponent)
 signal battle_won(opponent, attribute_used: FactoryStatsData.Type)
 signal battle_lost(opponent, attribute_used: FactoryStatsData.Type)
-signal battle_resolved(result)
+signal battle_resolved(result: int)
 signal business_model_changed(factory: Factory, new_model: FactoryStatsData.Type, old_model: FactoryStatsData.Type)
 
 # Emited by Hires

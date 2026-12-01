@@ -13,11 +13,11 @@ func initialize_enemy_stats(player: Factory):
 	# Initialize new stats randomly
 	var new_stats : Dictionary[FactoryStatsData.Type, int] = {}
 	for k in stats.keys():
-		new_stats[k] = stats[k] + randi_range(-100, 100)
+		new_stats[k] = stats[k] + randi_range(-150, 100)
 	
 	# Ensure at least one is less than player (beatable)
 	var rkey = FactoryStatsData.Type.values().pick_random()
-	new_stats[rkey] = randi_range(-100, -1)
+	new_stats[rkey] = randi_range(-100, -20)
 	
 	# Initialize
 	self.factory_stats = FactoryStats.new(self, new_stats)

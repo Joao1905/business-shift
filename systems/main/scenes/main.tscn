@@ -24,6 +24,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Help" parent="Map" unique_id=770266862 instance=ExtResource("2_s8c0u")]
 top_level = true
+z_index = 10
 layout_mode = 1
 
 [node name="TitleScreen" parent="." unique_id=1384893326 instance=ExtResource("3_bemvd")]
@@ -44,4 +45,5 @@ layout_mode = 1
 
 [node name="Help" parent="Battle" unique_id=1473013085 instance=ExtResource("2_s8c0u")]
 top_level = true
+z_index = 10
 layout_mode = 1
