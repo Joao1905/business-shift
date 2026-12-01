@@ -11,15 +11,15 @@ func _ready() -> void:
 # Factory Name Updater
 func _refresh_renderer_name(factory: Factory) -> void:
 	# Ensure user factory
-	if (factory != GameData.factory):
+	if (not factory.is_player_factory()):
 		return
 		
 	battle_renderer.factory_name = GameData.factory.factory_name
 
 # Stat Updater
 func _refresh_renderer_stats(factory: Factory, stat_type: FactoryStatsData.Type) -> void:
-		# Ensure user factory
-	if (factory != GameData.factory):
+	# Ensure user factory
+	if (not factory.is_player_factory()):
 		return
 	
 	# Retrieve stats ref

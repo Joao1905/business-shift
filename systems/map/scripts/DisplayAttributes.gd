@@ -20,7 +20,7 @@ func _ready() -> void:
 
 func _on_stat_change(factory: Factory, stat_type: FactoryStatsData.Type, value: int) -> void:
 	# Ensure player factory
-	if (not GameData.factory.is_player_factory()):
+	if (not factory.is_player_factory()):
 		return
 	
 	match stat_type:
