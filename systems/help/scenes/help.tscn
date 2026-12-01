@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://q8itrla6phal"]
+
+[ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="1_1rxth"]
+[ext_resource type="Script" uid="uid://b65w1j5tle35w" path="res://systems/help/scripts/HelpButton.gd" id="2_63xy8"]
+[ext_resource type="StyleBox" uid="uid://d4htewrecidgb" path="res://systems/help/assets/themes/help_screen.tres" id="3_v5vkj"]
+[ext_resource type="Texture2D" uid="uid://dc1rmlpfrsa0i" path="res://systems/battle/assets/images/chimney.png" id="4_ufpt7"]
+[ext_resource type="Texture2D" uid="uid://cf3wbevdlpcr" path="res://systems/battle/assets/images/gas_tank.png" id="5_4rg4e"]
+[ext_resource type="FontFile" uid="uid://bylmhi1b4mo0u" path="res://common/assets/fonts/PixelifySans-Regular.ttf" id="5_5uyxy"]
+[ext_resource type="Texture2D" uid="uid://cqy3pbwqi0vot" path="res://common/assets/textures/smoke.png" id="6_dt1dx"]
+[ext_resource type="Texture2D" uid="uid://dr1galfmop35m" path="res://systems/battle/assets/images/core_tile.png" id="7_5uyxy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m13ap"]
+
+[node name="Help" type="Control" unique_id=770266862]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1152.0
+offset_top = -770.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ButtonMargin" type="MarginContainer" parent="." unique_id=50760139]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 15
+
+[node name="Help" type="Button" parent="ButtonMargin" unique_id=165696900]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_1rxth")
+text = "help"
+script = ExtResource("2_63xy8")
+
+[node name="HelpMargin" type="MarginContainer" parent="." unique_id=147483602]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HelpWindow" type="Panel" parent="HelpMargin" unique_id=1768528165]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_styles/panel = ExtResource("3_v5vkj")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HelpMargin/HelpWindow" unique_id=345567156]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HelpInnerMargin" type="MarginContainer" parent="HelpMargin/HelpWindow/HBoxContainer" unique_id=1400012770]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin" unique_id=1302187452]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 40
+
+[node name="ChimneyInfo" type="HBoxContainer" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin/VBoxContainer" unique_id=1101503068]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ImageContainer" type="PanelContainer" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin/VBoxContainer/ChimneyInfo" unique_id=1187763384]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_m13ap")
+
+[node name="Image" type="TextureRect" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin/VBoxContainer/ChimneyInfo/ImageContainer" unique_id=695023623]
+custom_minimum_size = Vector2(30, 60)
+layout_mode = 2
+texture = ExtResource("4_ufpt7")
+stretch_mode = 5
+
+[node name="Description" type="RichTextLabel" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin/VBoxContainer/ChimneyInfo" unique_id=1056275684]
+custom_maximum_size = Vector2(400, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("5_5uyxy")
+bbcode_enabled = true
+text = "[color=lightblue]chimneys[/color] tend to indicate accelerated [color=yellow]production[/color]"
+autowrap_mode = 2
+
+[node name="GasInfo" type="HBoxContainer" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin/VBoxContainer" unique_id=1227898280]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ImageContainer" type="PanelContainer" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin/VBoxContainer/GasInfo" unique_id=889248745]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_m13ap")
+
+[node name="Image" type="TextureRect" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin/VBoxContainer/GasInfo/ImageContainer" unique_id=1599598439]
+custom_minimum_size = Vector2(30, 60)
+layout_mode = 2
+texture = ExtResource("5_4rg4e")
+stretch_mode = 5
+
+[node name="Description" type="RichTextLabel" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin/VBoxContainer/GasInfo" unique_id=177217505]
+custom_maximum_size = Vector2(400, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("5_5uyxy")
+bbcode_enabled = true
+text = "[color=lightblue]gas tanks[/color] are indicative of [color=orange]technology[/color] in the manufacturing process"
+autowrap_mode = 2
+
+[node name="HelpInnerMargin2" type="MarginContainer" parent="HelpMargin/HelpWindow/HBoxContainer" unique_id=101045142]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin2" unique_id=268598434]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 40
+
+[node name="SmokeInfo" type="HBoxContainer" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin2/VBoxContainer" unique_id=1633798056]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ImageContainer" type="PanelContainer" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin2/VBoxContainer/SmokeInfo" unique_id=397991122]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_m13ap")
+
+[node name="Image" type="TextureRect" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin2/VBoxContainer/SmokeInfo/ImageContainer" unique_id=1316551705]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("6_dt1dx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="RichTextLabel" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin2/VBoxContainer/SmokeInfo" unique_id=498384269]
+custom_maximum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("5_5uyxy")
+bbcode_enabled = true
+text = "the [color=lightblue]smoke[/color] generated by chimneys usually demonstrates the level of [color=orange]technology[/color] in an industry"
+autowrap_mode = 2
+
+[node name="SmokeInfo2" type="HBoxContainer" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin2/VBoxContainer" unique_id=240988783]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ImageContainer" type="PanelContainer" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin2/VBoxContainer/SmokeInfo2" unique_id=389468154]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_m13ap")
+
+[node name="Image" type="TextureRect" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin2/VBoxContainer/SmokeInfo2/ImageContainer" unique_id=1810098127]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("7_5uyxy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="RichTextLabel" parent="HelpMargin/HelpWindow/HBoxContainer/HelpInnerMargin2/VBoxContainer/SmokeInfo2" unique_id=586566512]
+custom_maximum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("5_5uyxy")
+bbcode_enabled = true
+text = "the size of the [color=lightblue]factory structure[/color] grows along with the more available [color=pink]labor[/color] a factory has
+"
+autowrap_mode = 2

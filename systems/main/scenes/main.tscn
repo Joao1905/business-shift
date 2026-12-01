@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://wdkexingy08e"]
 
 [ext_resource type="Script" uid="uid://bsicj1xxdvanm" path="res://systems/main/scripts/MainController.gd" id="1_jacyw"]
+[ext_resource type="PackedScene" uid="uid://q8itrla6phal" path="res://systems/help/scenes/help.tscn" id="2_s8c0u"]
 [ext_resource type="PackedScene" uid="uid://cw4jcgkjhruqn" path="res://systems/map/scenes/map.tscn" id="2_wn47p"]
 [ext_resource type="PackedScene" uid="uid://cdevqjipkdm2p" path="res://systems/title/scenes/title_screen.tscn" id="3_bemvd"]
 [ext_resource type="PackedScene" uid="uid://bc7kk1udac1e8" path="res://systems/battle/scenes/battle.tscn" id="4_bemvd"]
@@ -21,6 +22,10 @@ visible = false
 layout_mode = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="Help" parent="Map" unique_id=770266862 instance=ExtResource("2_s8c0u")]
+top_level = true
+layout_mode = 1
+
 [node name="TitleScreen" parent="." unique_id=1384893326 instance=ExtResource("3_bemvd")]
 visible = false
 layout_mode = 1
@@ -35,4 +40,8 @@ layout_mode = 0
 
 [node name="Battle" parent="." unique_id=22246929 instance=ExtResource("4_bemvd")]
 visible = false
+layout_mode = 1
+
+[node name="Help" parent="Battle" unique_id=1473013085 instance=ExtResource("2_s8c0u")]
+top_level = true
 layout_mode = 1
