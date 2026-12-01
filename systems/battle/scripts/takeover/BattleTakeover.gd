@@ -29,7 +29,7 @@ static func _apply_advantages_by_ref(player_stat: TakeoverStats, enemy_stat: Tak
 		enemy_stat.value = int(TAKEOVER_STAT_ADV_BONUS*float(enemy_stat.value))
 
 
-static func calculate_results(player: Factory, enemy: EnemyFactory, changed_business_model: bool) -> int:
+static func calculate_results(player: Factory, enemy: EnemyFactory, changed_business_model: bool) -> BattleResult:
 	var enemy_best_stat_type: FactoryStatsData.Type = _get_enemy_best_stat(enemy)
 	
 	# Apply Statuses
@@ -55,4 +55,5 @@ static func calculate_results(player: Factory, enemy: EnemyFactory, changed_busi
 	print("final_enemy_stats: "+str(enemy_stats.value))
 	var result: int = player_stats.value - enemy_stats.value
 	print("result: "+str(result))
-	return result
+	
+	return BattleResult.new(result, player_stats, enemy_stats)

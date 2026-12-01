@@ -6,8 +6,16 @@
 [ext_resource type="PackedScene" uid="uid://cp817ru7a0ay3" path="res://systems/ui/scenes/ui_menu.tscn" id="3_ge78g"]
 [ext_resource type="Script" uid="uid://bbp50ylwtjlqt" path="res://systems/battle/scripts/BattleBusinessModel.gd" id="4_eida5"]
 [ext_resource type="PackedScene" uid="uid://cvlpfufuq1ovv" path="res://systems/ui/scenes/ui_menu_option.tscn" id="4_ge78g"]
+[ext_resource type="Script" uid="uid://bnx21pahc3ljq" path="res://systems/battle/scripts/takeover/PostBattleContainer.gd" id="7_bqrfl"]
+[ext_resource type="Script" uid="uid://ny3twd1i8jh3" path="res://systems/map/scripts/StatBar.gd" id="8_n3aqj"]
+[ext_resource type="FontFile" uid="uid://bc80m6qnxbx5d" path="res://common/assets/fonts/PixelifySans-Bold.ttf" id="8_pprrj"]
+[ext_resource type="FontFile" uid="uid://bylmhi1b4mo0u" path="res://common/assets/fonts/PixelifySans-Regular.ttf" id="9_jp54m"]
+[ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="9_s3jxu"]
 
 [sub_resource type="Theme" id="Theme_3wv5h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pprrj"]
+bg_color = Color(0.89, 0.3471, 0.3471, 1)
 
 [node name="Battle" type="Control" unique_id=151884238]
 layout_mode = 3
@@ -18,7 +26,9 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bi4tf")
 
-[node name="Enemy Margin" type="MarginContainer" parent="." unique_id=305799924]
+[node name="EnemyMargin" type="MarginContainer" parent="." unique_id=305799924]
+unique_name_in_owner = true
+visible = false
 layout_mode = 1
 offset_right = 224.0
 offset_bottom = 209.0
@@ -27,14 +37,16 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="Enemy Block" type="HBoxContainer" parent="Enemy Margin" unique_id=1955554190]
+[node name="Enemy Block" type="HBoxContainer" parent="EnemyMargin" unique_id=1955554190]
 layout_mode = 2
 
-[node name="EnemyRenderer" parent="Enemy Margin/Enemy Block" unique_id=799558907 instance=ExtResource("1_jvcc5")]
+[node name="EnemyRenderer" parent="EnemyMargin/Enemy Block" unique_id=799558907 instance=ExtResource("1_jvcc5")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Player Margin" type="MarginContainer" parent="." unique_id=1759461761]
+[node name="PlayerMargin" type="MarginContainer" parent="." unique_id=1759461761]
+unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -48,42 +60,150 @@ grow_vertical = 0
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="Player Block" type="HBoxContainer" parent="Player Margin" unique_id=679204122]
+[node name="Player Block" type="HBoxContainer" parent="PlayerMargin" unique_id=679204122]
 layout_mode = 2
 
-[node name="PlayerRenderer" parent="Player Margin/Player Block" unique_id=1615866662 instance=ExtResource("1_jvcc5")]
+[node name="PlayerRenderer" parent="PlayerMargin/Player Block" unique_id=1615866662 instance=ExtResource("1_jvcc5")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="BattleMenuHandler" type="VBoxContainer" parent="Player Margin/Player Block" unique_id=1094804763]
+[node name="BattleMenuHandler" type="VBoxContainer" parent="PlayerMargin/Player Block" unique_id=1094804763]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("3_3wv5h")
 
-[node name="Player Business Model" type="PanelContainer" parent="Player Margin/Player Block/BattleMenuHandler" unique_id=1354110310]
+[node name="Player Business Model" type="PanelContainer" parent="PlayerMargin/Player Block/BattleMenuHandler" unique_id=1354110310]
 layout_mode = 2
 script = ExtResource("4_eida5")
 
-[node name="PlayerBusinessModelLabel" type="Label" parent="Player Margin/Player Block/BattleMenuHandler/Player Business Model" unique_id=749974086]
+[node name="PlayerBusinessModelLabel" type="Label" parent="PlayerMargin/Player Block/BattleMenuHandler/Player Business Model" unique_id=749974086]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="PlayerBattleMenu" parent="Player Margin/Player Block/BattleMenuHandler" unique_id=1051973593 instance=ExtResource("3_ge78g")]
+[node name="PlayerBattleMenu" parent="PlayerMargin/Player Block/BattleMenuHandler" unique_id=1051973593 instance=ExtResource("3_ge78g")]
 unique_name_in_owner = true
 layout_mode = 2
 theme = SubResource("Theme_3wv5h")
 
-[node name="TakeoverOption" parent="Player Margin/Player Block/BattleMenuHandler/PlayerBattleMenu" unique_id=1094989470 instance=ExtResource("4_ge78g")]
+[node name="TakeoverOption" parent="PlayerMargin/Player Block/BattleMenuHandler/PlayerBattleMenu" unique_id=1094989470 instance=ExtResource("4_ge78g")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Takeover"
 
-[node name="ShiftOption" parent="Player Margin/Player Block/BattleMenuHandler/PlayerBattleMenu" unique_id=1431367241 instance=ExtResource("4_ge78g")]
+[node name="ShiftOption" parent="PlayerMargin/Player Block/BattleMenuHandler/PlayerBattleMenu" unique_id=1431367241 instance=ExtResource("4_ge78g")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Shift"
 
-[node name="ReevaluateOption" parent="Player Margin/Player Block/BattleMenuHandler/PlayerBattleMenu" unique_id=1668555479 instance=ExtResource("4_ge78g")]
+[node name="ReevaluateOption" parent="PlayerMargin/Player Block/BattleMenuHandler/PlayerBattleMenu" unique_id=1668555479 instance=ExtResource("4_ge78g")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Reevaluate"
+
+[node name="PostBattleContainer" type="CenterContainer" parent="." unique_id=49526138]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_bqrfl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PostBattleContainer" unique_id=153031796]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BattleResult" type="Label" parent="PostBattleContainer/VBoxContainer" unique_id=1584904410]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_pprrj")
+theme_override_font_sizes/font_size = 32
+text = "Battle won!"
+horizontal_alignment = 1
+
+[node name="Factory Display" type="HBoxContainer" parent="PostBattleContainer/VBoxContainer" unique_id=28477483]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 14
+
+[node name="PlayerRendererPB" parent="PostBattleContainer/VBoxContainer/Factory Display" unique_id=548920817 instance=ExtResource("1_jvcc5")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PostBattleContainer/VBoxContainer/Factory Display" unique_id=915806100]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("9_jp54m")
+theme_override_font_sizes/font_size = 32
+text = "vs."
+
+[node name="EnemyRendererPB" parent="PostBattleContainer/VBoxContainer/Factory Display" unique_id=1373767530 instance=ExtResource("1_jvcc5")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Stats Display" type="HBoxContainer" parent="PostBattleContainer/VBoxContainer" unique_id=870139899]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PostBattleContainer/VBoxContainer/Stats Display" unique_id=39633070]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerStatBar" type="ProgressBar" parent="PostBattleContainer/VBoxContainer/Stats Display/VBoxContainer" unique_id=317332908]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/fill = SubResource("StyleBoxFlat_pprrj")
+max_value = 1000.0
+step = 1.0
+script = ExtResource("8_n3aqj")
+
+[node name="Label" type="Label" parent="PostBattleContainer/VBoxContainer/Stats Display/VBoxContainer/PlayerStatBar" unique_id=1578203438]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("9_s3jxu")
+text = "   labor"
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PostBattleContainer/VBoxContainer/Stats Display" unique_id=1950850130]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EnemyStatBar" type="ProgressBar" parent="PostBattleContainer/VBoxContainer/Stats Display/VBoxContainer2" unique_id=474108947]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/fill = SubResource("StyleBoxFlat_pprrj")
+max_value = 1000.0
+step = 1.0
+script = ExtResource("8_n3aqj")
+
+[node name="Label" type="Label" parent="PostBattleContainer/VBoxContainer/Stats Display/VBoxContainer2/EnemyStatBar" unique_id=187985769]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("9_s3jxu")
+text = "   labor"
+vertical_alignment = 1
+
+[node name="StatBalance" type="Label" parent="PostBattleContainer/VBoxContainer" unique_id=1976611112]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_pprrj")
+theme_override_font_sizes/font_size = 16
+text = "Labor +25!"
+horizontal_alignment = 1
