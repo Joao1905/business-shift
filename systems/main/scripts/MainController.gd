@@ -1,13 +1,14 @@
 class_name MainController
 extends Node
 
-enum SCREENS {MAP, TITLE, HIRE, EVENT, BATTLE}
+enum SCREENS {MAP, TITLE, HIRE, EVENT, BATTLE, GAME_OVER}
 @onready var screen_to_node: Dictionary[SCREENS, Node] = {
 	SCREENS.MAP: $Map,
 	SCREENS.TITLE: $TitleScreen,
 	SCREENS.HIRE: $HireScreen,
 	SCREENS.EVENT: $EventScreen,
 	SCREENS.BATTLE: $Battle,
+	SCREENS.GAME_OVER: $GameOver,
 }
 
 var visible_screen: Node = null
@@ -23,7 +24,8 @@ func load_screen(screen: SCREENS) -> void:
 	visible_screen = screen_to_node[screen]
 	visible_screen.visible = true
 
-func _reset_game() -> void:
+func reset_game() -> void:
+	EventBus.game_reset.emit()
 	screen_to_node[SCREENS.TITLE].reset()
 	screen_to_node[SCREENS.MAP].reset()
 	load_screen(SCREENS.TITLE)

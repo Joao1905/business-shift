@@ -14,12 +14,21 @@ func _ready() -> void:
 	assert(root != null, MapErrors.UNASSIGNED_ROOT_ERROR)
 	_initialize()
 
-
 func reset() -> void:
+	_reset_globals()
+	_reset_map()
+
+func _reset_globals() -> void:
+	self.global_turn = 0
+	self.global_stage = 0
+
+
+func _reset_map() -> void:
 	if (current_node):
 		_reset_nodes(root)
 	_initialize()
 	EventBus.stage_started.emit(self.global_stage)
+	EventBus.map_turn_started.emit(self.global_stage)
 
 
 func notify_node_click(node: MapNode) -> void:
@@ -29,7 +38,7 @@ func notify_node_click(node: MapNode) -> void:
 	if node.coordinates == MapConfigs.LAST_NODE_COORD:
 		_update_globals(node)
 		map_node_clicked.emit(node)	
-		return reset()
+		return _reset_map()
 	
 	_disable_not_chosen_nodes()
 	

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://h25sesjka5yt"]
+
+[ext_resource type="FontFile" uid="uid://bc80m6qnxbx5d" path="res://common/assets/fonts/PixelifySans-Bold.ttf" id="1_don1t"]
+[ext_resource type="Script" uid="uid://bqpxsopctewqb" path="res://systems/game_over/scripts/GameOverController.gd" id="1_dtlci"]
+[ext_resource type="FontFile" uid="uid://7r3j1apx4sok" path="res://common/assets/fonts/PixelifySans-Medium.ttf" id="2_qs14i"]
+[ext_resource type="Script" uid="uid://c8tnde35dxnoq" path="res://systems/game_over/scripts/Restart.gd" id="3_vxkd2"]
+
+[node name="GameOver" type="Control" unique_id=1861121600]
+custom_minimum_size = Vector2(1152, 770)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_dtlci")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=392984318]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOver" type="Label" parent="VBoxContainer" unique_id=507988377]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_don1t")
+theme_override_font_sizes/font_size = 64
+text = "Game Over"
+
+[node name="Restart" type="Button" parent="VBoxContainer" unique_id=652136336]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_qs14i")
+text = "Restart
+"
+script = ExtResource("3_vxkd2")
