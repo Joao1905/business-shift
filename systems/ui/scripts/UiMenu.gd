@@ -21,7 +21,7 @@ func submenu_selected(option: BaseUiMenu) -> void:
 	
 	# Hide components (if exists)
 	if (option is UiMenuOption):
-		(option as UiMenuOption).hide_components();
+		(option as UiMenuOption).set_components_visibility(false);
 	
 	# Show immediate UiMenuOption
 	option.show_immediate_options()
