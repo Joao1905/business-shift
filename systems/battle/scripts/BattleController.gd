@@ -103,7 +103,7 @@ func redirect_battle_end(new_stat: int) -> void:
 	if (new_stat > 0):
 		main_controller.load_screen(main_controller.SCREENS.MAP)
 	else:
-		main_controller.load_screen(main_controller.SCREENS.MAP)
+		main_controller.load_screen(main_controller.SCREENS.GAME_OVER)
 
 
 func _on_shift_option_selected(data: FactoryStatsData) -> void:
