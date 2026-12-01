@@ -27,3 +27,12 @@ var production := 0.0:
 
 @onready var factory_label : Label = %FactoryName
 @onready var factory_renderer : FactoryRenderer = %FactoryRenderer
+
+func load_factory(factory: Factory) -> void:
+	# Set name
+	factory_name = factory.factory_name
+	
+	# Set stats
+	labor = factory.factory_stats.get_stat(FactoryStatsData.Type.LABOR)
+	technology = factory.factory_stats.get_stat(FactoryStatsData.Type.TECHNOLOGY)
+	production = factory.factory_stats.get_stat(FactoryStatsData.Type.PRODUCTION)

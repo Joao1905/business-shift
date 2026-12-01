@@ -4,12 +4,13 @@ extends RefCounted
 var initialized: bool = false
 var parent: Factory = null
 var stats : Dictionary[FactoryStatsData.Type, int] = {}
-
-func _init(parent_factory: Factory) -> void:
+	
+# Stats Initialization
+func _init(parent_factory: Factory, default_stats: Dictionary[FactoryStatsData.Type, int] = 
+{FactoryStatsData.Type.LABOR: 10, FactoryStatsData.Type.TECHNOLOGY: 10, FactoryStatsData.Type.PRODUCTION: 10}) -> void:
 	parent = parent_factory
-	set_stat(FactoryStatsData.Type.LABOR, 10)
-	set_stat(FactoryStatsData.Type.TECHNOLOGY, 10)
-	set_stat(FactoryStatsData.Type.PRODUCTION, 10)
+	for stat: FactoryStatsData.Type in default_stats.keys():
+		set_stat(stat, default_stats[stat])
 
 func get_stat(stat: FactoryStatsData.Type)-> int: 
 	return stats.get(stat, 0)
