@@ -39,7 +39,7 @@ func _on_reevaluate_option_selected() -> void:
 	var stats: Dictionary = GameData.factory.factory_stats.stats
 	var max_value: int = stats.values().max()
 	var highest_key = stats.find_key(max_value)
-	stats[highest_key] = roundi(max_value * 0.8)
+	GameData.factory.factory_stats.set_stat(highest_key, roundi(max_value * 0.8))
 	
 	# Return to map
 	main_controller.load_screen(main_controller.SCREENS.MAP)
