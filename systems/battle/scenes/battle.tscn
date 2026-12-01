@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cp817ru7a0ay3" path="res://systems/ui/scenes/ui_menu.tscn" id="3_ge78g"]
 [ext_resource type="Script" uid="uid://bbp50ylwtjlqt" path="res://systems/battle/scripts/BattleBusinessModel.gd" id="4_eida5"]
 [ext_resource type="PackedScene" uid="uid://cvlpfufuq1ovv" path="res://systems/ui/scenes/ui_menu_option.tscn" id="4_ge78g"]
+[ext_resource type="StyleBox" uid="uid://ds3qvjktg1a17" path="res://systems/map/assets/themes/map_panel.tres" id="4_jp54m"]
 [ext_resource type="Script" uid="uid://bnx21pahc3ljq" path="res://systems/battle/scripts/takeover/PostBattleContainer.gd" id="7_bqrfl"]
 [ext_resource type="Script" uid="uid://ny3twd1i8jh3" path="res://systems/map/scripts/StatBar.gd" id="8_n3aqj"]
 [ext_resource type="FontFile" uid="uid://bc80m6qnxbx5d" path="res://common/assets/fonts/PixelifySans-Bold.ttf" id="8_pprrj"]
@@ -71,12 +72,23 @@ layout_mode = 2
 script = ExtResource("3_3wv5h")
 
 [node name="Player Business Model" type="PanelContainer" parent="PlayerMargin/Player Block/BattleMenuHandler" unique_id=1354110310]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+theme_override_styles/panel = ExtResource("4_jp54m")
 script = ExtResource("4_eida5")
 
-[node name="PlayerBusinessModelLabel" type="Label" parent="PlayerMargin/Player Block/BattleMenuHandler/Player Business Model" unique_id=749974086]
+[node name="MarginContainer" type="MarginContainer" parent="PlayerMargin/Player Block/BattleMenuHandler/Player Business Model" unique_id=932888028]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 5
+
+[node name="PlayerBusinessModelLabel" type="Label" parent="PlayerMargin/Player Block/BattleMenuHandler/Player Business Model/MarginContainer" unique_id=749974086]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_fonts/font = ExtResource("8_pprrj")
+horizontal_alignment = 1
 
 [node name="PlayerBattleMenu" parent="PlayerMargin/Player Block/BattleMenuHandler" unique_id=1051973593 instance=ExtResource("3_ge78g")]
 unique_name_in_owner = true

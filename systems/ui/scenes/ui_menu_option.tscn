@@ -1,19 +1,40 @@
 [gd_scene format=3 uid="uid://cvlpfufuq1ovv"]
 
 [ext_resource type="Script" uid="uid://bgwytdawktrxr" path="res://systems/ui/scripts/UiMenuOption.gd" id="1_6p5o5"]
+[ext_resource type="StyleBox" uid="uid://ds3qvjktg1a17" path="res://systems/map/assets/themes/map_panel.tres" id="2_1t0gd"]
 [ext_resource type="FontFile" uid="uid://bylmhi1b4mo0u" path="res://common/assets/fonts/PixelifySans-Regular.ttf" id="2_kri4j"]
 [ext_resource type="FontFile" uid="uid://bc80m6qnxbx5d" path="res://common/assets/fonts/PixelifySans-Bold.ttf" id="3_1t0gd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jp54m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kri4j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1t0gd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m4fpf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2cf7k"]
 
 [node name="UiMenuOption" type="VBoxContainer" unique_id=1410523826]
 offset_right = 25.0
 offset_bottom = 23.0
 script = ExtResource("1_6p5o5")
 
-[node name="Components" type="HBoxContainer" parent="." unique_id=899418017]
+[node name="Panel Container" type="PanelContainer" parent="." unique_id=99513059]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_1t0gd")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel Container" unique_id=22467699]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+
+[node name="Components" type="HBoxContainer" parent="Panel Container/MarginContainer" unique_id=899418017]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/separation = 0
 
-[node name="Arrow" type="Label" parent="Components" unique_id=1103299027]
+[node name="Arrow" type="Label" parent="Panel Container/MarginContainer/Components" unique_id=1103299027]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
@@ -21,8 +42,13 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_kri4j")
 text = "▶"
 
-[node name="Button" type="Button" parent="Components" unique_id=704269331]
+[node name="Button" type="Button" parent="Panel Container/MarginContainer/Components" unique_id=704269331]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("3_1t0gd")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jp54m")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_kri4j")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1t0gd")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_m4fpf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2cf7k")
