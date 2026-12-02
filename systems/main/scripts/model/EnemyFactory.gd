@@ -9,7 +9,7 @@ func initialize_enemy_stats():
 	# Initialize new stats randomly
 	var new_stats : Dictionary[FactoryStatsData.Type, int] = {}
 	for k: FactoryStatsData.Type in FactoryStatsData.Type.values():
-		new_stats[k] = 30 + GameData.global_turn*13 + randi_range(-10, 10)
+		new_stats[k] = 15 + GameData.global_turn*13 + randi_range(-10, 10)
 	
 	# Initialize
 	self.factory_stats = FactoryStats.new(self, new_stats)

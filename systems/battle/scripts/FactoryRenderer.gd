@@ -214,27 +214,27 @@ func _make_smoke_material() -> ShaderMaterial:
 # ---------------------------------------------------------------------------
 
 func _structure_columns() -> int:
-	return 5 + floori(labor / 220.0)
+	return 5 + floori(labor / 20.0)
 
 
 func _structure_rows() -> int:
-	return 3 + floori(labor / 220.0)
+	return 3 + floori(labor / 20.0)
 
 
 func _tank_count() -> int:
-	return floori(technology / 230.0)
+	return floori(technology / 40.0)
 
 
 func _chimney_count() -> int:
-	return 1 + floori(production / 350.0)
+	return 1 + floori(production / 60.0)
 
 
 func _smoke_particle_size() -> float:
-	return 1.0 + floorf(technology / 180.0)
+	return 1.0 + floorf(technology / 80.0)
 
 
 func _particles_per_chimney() -> int:
-	return 5 + floori(production / 3.0)
+	return 5 + floori(production / 2.0)
 
 # --- Layout ---
 const TANK_MARGIN := Vector2(10.0, 10.0) # Offset from the canvas' bottom-left corner

@@ -1,7 +1,7 @@
 class_name BattleTakeover
 extends Node
 
-const TAKEOVER_STAT_ADV_BONUS: float = 1.5
+const TAKEOVER_STAT_ADV_BONUS: float = 1.2
 const NO_SHIFT_MODEL_BONUS: float = 1.2
 const MONEY_ON_VICTORY: int = 150
 
