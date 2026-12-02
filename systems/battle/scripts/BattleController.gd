@@ -58,7 +58,7 @@ func _setup_battle() -> void:
 	
 	# Set up enemy factory
 	GameData.enemy_factory = EnemyFactory.new("Mysterious Factory...")
-	GameData.enemy_factory.initialize_enemy_stats(GameData.factory)
+	GameData.enemy_factory.initialize_enemy_stats()
 	
 	# Set up renderers
 	player_renderer.load_factory(GameData.factory)

@@ -1,8 +1,16 @@
 class_name MapController
 extends Node
 
-var global_turn: int = 0
-var global_stage: int = 0
+var global_turn: int = 0:
+	set(value):
+		global_turn = value
+		GameData.global_turn = value
+	
+var global_stage: int = 0:
+	set(value):
+		global_stage = value
+		GameData.global_stage = value
+
 @export var root: MapNode
 signal map_node_clicked(node: MapNode)
 var current_node: MapNode = null:

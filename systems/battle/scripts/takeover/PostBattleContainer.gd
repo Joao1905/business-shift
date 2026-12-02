@@ -32,12 +32,12 @@ func show_postbattle(result: BattleResult) -> void:
 	enemy_renderer.load_factory(GameData.enemy_factory)
 	
 	# Show player stat bar
-	player_stat_label.name = get_stat_name(result.player_stat)
+	player_stat_label.text = get_stat_name(result.player_stat)
 	player_stat_bar.value = result.player_stat.value
 	set_bar_color(player_stat_bar, get_stat_color(result.player_stat))
 	
 	# Show enemy stat bar
-	enemy_stat_label.name = get_stat_name(result.enemy_stat)
+	enemy_stat_label.text = get_stat_name(result.enemy_stat)
 	enemy_stat_bar.value = result.enemy_stat.value
 	set_bar_color(enemy_stat_bar, get_stat_color(result.enemy_stat))
 	
